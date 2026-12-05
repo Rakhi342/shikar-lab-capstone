@@ -1,4 +1,4 @@
-import json
+	import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -24,9 +24,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+if path == "/company":
+    return 200, {"company": "Enjay IT Solution"}
 
 
 if __name__ == "__main__":
     HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
 	
-	
+
