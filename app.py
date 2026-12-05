@@ -16,6 +16,8 @@ def make_response(path):
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         code, body = make_response(self.path)
+
+
         data = json.dumps(body).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
@@ -26,3 +28,5 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+	
+	
